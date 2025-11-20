@@ -1,0 +1,171 @@
+Initial routing tables (only self and direct neighbors known):
+
+Router A routing table:
+Destination  Cost   NextHop 
+A            0      A       
+B            1      B       
+C            inf    -       
+D            3      D       
+E            inf    -       
+----------------------------------------
+Router B routing table:
+Destination  Cost   NextHop
+A            1      A
+B            0      B
+C            1      C
+D            inf    -
+E            inf    -
+----------------------------------------
+Router C routing table:
+Destination  Cost   NextHop
+A            inf    -
+B            1      B
+C            0      C
+D            inf    -
+E            1      E
+----------------------------------------
+Router E routing table:
+Destination  Cost   NextHop
+A            inf    -
+B            inf    -
+C            1      C
+D            1      D
+E            0      E
+----------------------------------------
+Router D routing table:
+Destination  Cost   NextHop
+A            3      A
+B            inf    -
+C            inf    -
+D            0      D
+E            1      E
+----------------------------------------
+
+--- Round 1 ---
+Router A routing table:
+Destination  Cost   NextHop
+A            0      A
+B            1      B
+C            2      B
+D            3      D
+E            4      D
+----------------------------------------
+Router B routing table:
+Destination  Cost   NextHop
+A            1      A
+B            0      B
+C            1      C
+D            4      A
+E            2      C
+----------------------------------------
+Router C routing table:
+Destination  Cost   NextHop
+A            2      B
+B            1      B
+C            0      C
+D            2      E
+E            1      E
+----------------------------------------
+Router E routing table:
+Destination  Cost   NextHop
+A            4      D
+B            2      C
+C            1      C
+D            1      D
+E            0      E
+----------------------------------------
+Router D routing table:
+Destination  Cost   NextHop
+A            3      A
+B            4      A
+C            2      E
+D            0      D
+E            1      E
+----------------------------------------
+Changes occurred in round 1.
+
+--- Round 2 ---
+Router A routing table:
+Destination  Cost   NextHop
+A            0      A
+B            1      B
+C            2      B
+D            3      D
+E            3      B
+----------------------------------------
+Router B routing table:
+Destination  Cost   NextHop
+A            1      A
+B            0      B
+C            1      C
+D            3      C
+E            2      C
+----------------------------------------
+Router C routing table:
+Destination  Cost   NextHop
+A            2      B
+B            1      B
+C            0      C
+D            2      E
+E            1      E
+----------------------------------------
+Router E routing table:
+Destination  Cost   NextHop
+A            3      C
+B            2      C
+C            1      C
+D            1      D
+E            0      E
+----------------------------------------
+Router D routing table:
+Destination  Cost   NextHop
+A            3      A
+B            3      E
+C            2      E
+D            0      D
+E            1      E
+----------------------------------------
+Changes occurred in round 2.
+
+--- Round 3 ---
+Router A routing table:
+Destination  Cost   NextHop
+A            0      A
+B            1      B
+C            2      B
+D            3      D
+E            3      B
+----------------------------------------
+Router B routing table:
+Destination  Cost   NextHop
+A            1      A
+B            0      B
+C            1      C
+D            3      C
+E            2      C
+----------------------------------------
+Router C routing table:
+Destination  Cost   NextHop
+A            2      B
+B            1      B
+C            0      C
+D            2      E
+E            1      E
+----------------------------------------
+Router E routing table:
+Destination  Cost   NextHop
+A            3      C
+B            2      C
+C            1      C
+D            1      D
+E            0      E
+----------------------------------------
+Router D routing table:
+Destination  Cost   NextHop
+A            3      A
+B            3      E
+C            2      E
+D            0      D
+E            1      E
+----------------------------------------
+No changes in round 3 -> Converged.

@@ -1,0 +1,49 @@
+--- Flood Round 1 ---
+A: LSDB size = 3
+B: LSDB size = 3
+C: LSDB size = 3
+D: LSDB size = 3
+
+--- Flood Round 2 ---
+A: LSDB size = 4
+B: LSDB size = 4
+C: LSDB size = 4
+D: LSDB size = 4
+
+--- Flood Round 3 ---
+A: LSDB size = 4
+B: LSDB size = 4
+C: LSDB size = 4
+D: LSDB size = 4
+Converged after round 3.
+
+--- Final Routing Tables ---
+
+IS-IS Routing Table for A:
+Destination  Cost   NextHop
+A            0      A
+B            2      B
+C            3      D
+D            1      D
+--------------------------------------------------
+IS-IS Routing Table for B:
+Destination  Cost   NextHop
+A            2      A
+B            0      B
+C            3      C
+D            3      A
+--------------------------------------------------
+IS-IS Routing Table for C:
+Destination  Cost   NextHop
+A            3      D
+B            3      B
+C            0      C
+D            2      D
+--------------------------------------------------
+IS-IS Routing Table for D:
+Destination  Cost   NextHop
+A            1      A
+B            3      A
+C            2      C
+D            0      D
+--------------------------------------------------

@@ -1,0 +1,71 @@
+--- Flood Round 1 ---
+A: LSDB size = 3
+B: LSDB size = 4
+C: LSDB size = 2
+D: LSDB size = 3
+E: LSDB size = 3
+
+--- Flood Round 2 ---
+A: LSDB size = 5
+B: LSDB size = 5
+C: LSDB size = 4
+D: LSDB size = 4
+E: LSDB size = 5
+
+--- Flood Round 3 ---
+A: LSDB size = 5
+B: LSDB size = 5
+C: LSDB size = 5
+D: LSDB size = 5
+E: LSDB size = 5
+
+--- Flood Round 4 ---
+A: LSDB size = 5
+B: LSDB size = 5
+C: LSDB size = 5
+D: LSDB size = 5
+E: LSDB size = 5
+No new LSAs in round 4 -> LSDBs converged.
+
+--- Final Routing Tables ---
+
+Router A routing table (Dijkstra):
+Destination  Cost   NextHop
+A            0      A
+B            1      B
+C            3      B
+D            4      D
+E            4      B
+--------------------------------------------------
+Router B routing table (Dijkstra):
+Destination  Cost   NextHop
+A            1      A
+B            0      B
+C            2      C
+D            4      E
+E            3      E
+--------------------------------------------------
+Router C routing table (Dijkstra):
+Destination  Cost   NextHop
+A            3      B
+B            2      B
+C            0      C
+D            6      B
+E            5      B
+--------------------------------------------------
+Router D routing table (Dijkstra):
+Destination  Cost   NextHop
+A            4      A
+B            4      E
+C            6      E
+D            0      D
+E            1      E
+--------------------------------------------------
+Router E routing table (Dijkstra):
+Destination  Cost   NextHop
+A            4      B
+B            3      B
+C            5      B
+D            1      D
+E            0      E
+--------------------------------------------------

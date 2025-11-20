@@ -1,0 +1,135 @@
+Initial routes (each AS knows only itself):
+BGP Routing Table for AS1:
+Destination  AS_PATH
+AS1          AS1
+----------------------------------------
+BGP Routing Table for AS2:
+Destination  AS_PATH
+AS2          AS2
+----------------------------------------
+BGP Routing Table for AS3:
+Destination  AS_PATH
+AS3          AS3
+----------------------------------------
+BGP Routing Table for AS4:
+Destination  AS_PATH
+AS4          AS4
+----------------------------------------
+
+--- BGP UPDATE Round 1 ---
+BGP Routing Table for AS1:
+Destination  AS_PATH
+AS1          AS1
+AS2          AS2 -> AS2
+AS4          AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS2:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS2
+AS3          AS3 -> AS3
+----------------------------------------
+BGP Routing Table for AS3:
+Destination  AS_PATH
+AS2          AS2 -> AS2
+AS3          AS3
+AS4          AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS4:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS3          AS3 -> AS3
+AS4          AS4
+----------------------------------------
+
+--- BGP UPDATE Round 2 ---
+BGP Routing Table for AS1:
+Destination  AS_PATH
+AS1          AS1
+AS2          AS2 -> AS2
+AS3          AS2 -> AS3 -> AS3
+AS4          AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS2:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS2
+AS3          AS3 -> AS3
+AS4          AS1 -> AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS3:
+Destination  AS_PATH
+AS1          AS2 -> AS1 -> AS1
+AS2          AS2 -> AS2
+AS3          AS3
+AS4          AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS4:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS3 -> AS2 -> AS2
+AS3          AS3 -> AS3
+AS4          AS4
+----------------------------------------
+
+--- BGP UPDATE Round 3 ---
+BGP Routing Table for AS1:
+Destination  AS_PATH
+AS1          AS1
+AS2          AS2 -> AS2
+AS3          AS2 -> AS3 -> AS3
+AS4          AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS2:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS2
+AS3          AS3 -> AS3
+AS4          AS1 -> AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS3:
+Destination  AS_PATH
+AS1          AS2 -> AS1 -> AS1
+AS2          AS2 -> AS2
+AS3          AS3
+AS4          AS4 -> AS4
+----------------------------------------
+BGP Routing Table for AS4:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS3 -> AS2 -> AS2
+AS3          AS3 -> AS3
+AS4          AS4
+----------------------------------------
+No changes in round 3 → BGP converged.
+
+--- Final Routing Tables ---
+
+BGP Routing Table for AS1:
+Destination  AS_PATH
+AS1          AS1
+AS2          AS2 -> AS2
+AS3          AS2 -> AS3 -> AS3
+AS4          AS4 -> AS4
+--------------------------------------------------
+BGP Routing Table for AS2:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS2
+AS3          AS3 -> AS3
+AS4          AS1 -> AS4 -> AS4
+--------------------------------------------------
+BGP Routing Table for AS3:
+Destination  AS_PATH
+AS1          AS2 -> AS1 -> AS1
+AS2          AS2 -> AS2
+AS3          AS3
+AS4          AS4 -> AS4
+--------------------------------------------------
+BGP Routing Table for AS4:
+Destination  AS_PATH
+AS1          AS1 -> AS1
+AS2          AS3 -> AS2 -> AS2
+AS3          AS3 -> AS3
+AS4          AS4
+--------------------------------------------------

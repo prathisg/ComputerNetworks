@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTTP Caching Demo</title>
+</head>
+<body>
+    <h1>Hello from CN Lab Assignment 3!</h1>
+    <p>This page demonstrates <b>HTTP caching</b> using <code>ETag</code> and <code>Last-Modified</code>.</p>
+    <p>Refresh the page multiple times to see how the server sometimes responds with 
+       <code>304 Not Modified</code> instead of sending the whole content again.....modified</p>
+    <hr>
+    <p>Timestamp: <span id="time"></span></p>
+
+    <script>
+        // Just to show when the page was loaded in the browser
+        document.getElementById("time").innerText = new Date().toLocaleTimeString();
+    </script>
+</body>
+</html>
